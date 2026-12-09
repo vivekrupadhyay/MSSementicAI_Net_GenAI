@@ -1,0 +1,11 @@
+@Practise_exercise_HostAddress = http://localhost:5223
+
+GET {{Practise_exercise_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Practise_exercise_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

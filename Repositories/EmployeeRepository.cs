@@ -24,5 +24,23 @@ namespace AIPractise_exercise.Repositories
         {
             return await _context.Employees.AsNoTracking().Where(x => x.Department == department).ToListAsync();
         }
+        public async Task<List<Employee>> GetTopEarners(int count)
+        {
+            return await _context.Employees.AsNoTracking()
+                .OrderByDescending(x => x.Salary)
+                .Take(count)
+                .ToListAsync();
+        }
+        public async Task<List<Employee>> GetLowestEarners(int count)
+        {
+            return await _context.Employees.AsNoTracking()
+                .OrderBy(x => x.Salary)
+                .Take(count)
+                .ToListAsync();
+        }
+        public async Task<List<Employee>> GetAllEmployees()
+        {
+            return await _context.Employees.AsNoTracking().ToListAsync();
+        }
     }
 }

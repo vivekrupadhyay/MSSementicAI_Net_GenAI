@@ -1,4 +1,5 @@
-﻿using AIPractise_exercise.Services;
+﻿using AIPractise_exercise.Models;
+using AIPractise_exercise.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
@@ -11,20 +12,25 @@ namespace AIPractise_exercise.Controllers
     public class EmployeeController : ControllerBase
     {
         private readonly EmployeeAIService aIService;
-        //private readonly string _apiKey;
-        public EmployeeController(EmployeeAIService service)//, IConfiguration config
+        private readonly EmployeeService services;
+        public EmployeeController(EmployeeAIService service, EmployeeService _services)
         {
             aIService = service;
-            //_apiKey = config["Gemini:ApiKey"];
+            services = _services;
+        }
+        [HttpGet]
+        public async Task<List<Employee>> Get()
+        {
+            return await services.GetAllEmployees();
         }
         [HttpGet("ask")]
-        public async Task<IActionResult> AskEmployee([FromQuery]string question)
+        public async Task<IActionResult> AskEmployee([FromQuery] string question)
         {
             if (string.IsNullOrWhiteSpace(question))
             {
                 return BadRequest("Question is required.");
             }
-            var response = aIService.AskEmployeeQuestion(question);
+            var response = await aIService.AskEmployeeQuestion(question);
             return Ok(new
             {
                 Question = question,

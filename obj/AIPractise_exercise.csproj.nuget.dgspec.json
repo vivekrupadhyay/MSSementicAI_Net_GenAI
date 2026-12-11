@@ -53,6 +53,10 @@
           "framework": "net11.0",
           "targetAlias": "net11.0",
           "dependencies": {
+            "Google.GenAI": {
+              "target": "Package",
+              "version": "[2.5.0, )"
+            },
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",
               "version": "[11.0.0, )"
@@ -70,10 +74,6 @@
             "Microsoft.SemanticKernel": {
               "target": "Package",
               "version": "[1.83.0, )"
-            },
-            "Microsoft.SemanticKernel.Connectors.Google": {
-              "target": "Package",
-              "version": "[1.83.0-alpha, )"
             },
             "Swashbuckle.AspNetCore.Swagger": {
               "target": "Package",

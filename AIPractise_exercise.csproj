@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Google.GenAI" Version="2.5.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -15,7 +16,6 @@
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.1" />
     <PackageReference Include="Microsoft.SemanticKernel" Version="1.83.0" />
-    <PackageReference Include="Microsoft.SemanticKernel.Connectors.Google" Version="1.83.0-alpha" />
     <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="11.0.1" />
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="11.0.1" />
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />

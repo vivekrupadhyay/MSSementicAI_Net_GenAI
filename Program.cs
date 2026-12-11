@@ -1,10 +1,11 @@
-using AIPractise_exercise.Data;
+﻿using AIPractise_exercise.Data;
 using AIPractise_exercise.Plugins;
 using AIPractise_exercise.Repositories;
 using AIPractise_exercise.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.SemanticKernel;
-using Microsoft.SemanticKernel.Connectors.Google;
+using Google.GenAI;
+using Microsoft.Extensions.AI;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,11 +24,13 @@ var geminiApiKey =
     builder.Configuration["Gemini:ApiKey"]
     ?? throw new InvalidOperationException(
         "Gemini API key is missing.");
-#pragma warning disable SKEXP0070
-builder.Services.AddGoogleAIGeminiChatCompletion(
-    modelId: "gemini-3.5-flash-lite",
-    apiKey: geminiApiKey);
-#pragma warning restore SKEXP0070
+// Gemini via Google's official .NET SDK (Google.GenAI), exposed as an IChatClient.
+// Semantic Kernel uses this IChatClient and handles calling the Employee plugin functions.
+builder.Services.AddSingleton(new Client(apiKey: geminiApiKey));
+builder.Services.AddChatClient(sp =>
+        sp.GetRequiredService<Client>().AsIChatClient("gemini-3.5-flash-lite"),
+        ServiceLifetime.Scoped) // scoped, so plugin functions can use the per-request Kernel/DbContext
+    .UseFunctionInvocation(); // runs the plugin functions Gemini asks for, then sends results back
 builder.Services.AddScoped<Kernel>(serviceProvider =>
 {
     var kernel = new Kernel(serviceProvider);
@@ -43,6 +46,7 @@ builder.Services.AddScoped<Kernel>(serviceProvider =>
 });
 
 builder.Services.AddScoped<EmployeeAIService>();
+builder.Services.AddScoped<EmployeeService>();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddControllers();

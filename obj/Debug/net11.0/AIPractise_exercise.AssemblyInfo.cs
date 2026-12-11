@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AIPractise_exercise")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d767b33f0e6293f6d04ab209356ee66f401d1763")]
 [assembly: System.Reflection.AssemblyProductAttribute("AIPractise_exercise")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AIPractise_exercise")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

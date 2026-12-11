@@ -51,7 +51,6 @@ C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\bin\Debug\net11.
 C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\bin\Debug\net11.0\Microsoft.SemanticKernel.dll
 C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\bin\Debug\net11.0\Microsoft.SemanticKernel.Abstractions.dll
 C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\bin\Debug\net11.0\Microsoft.SemanticKernel.Connectors.AzureOpenAI.dll
-C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\bin\Debug\net11.0\Microsoft.SemanticKernel.Connectors.Google.dll
 C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\bin\Debug\net11.0\Microsoft.SemanticKernel.Connectors.OpenAI.dll
 C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\bin\Debug\net11.0\Microsoft.SemanticKernel.Core.dll
 C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\bin\Debug\net11.0\Microsoft.SqlServer.Server.dll
@@ -184,7 +183,6 @@ C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\obj\Debug\net11.
 C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\obj\Debug\net11.0\staticwebassets.development.json
 C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\obj\Debug\net11.0\staticwebassets.build.endpoints.json
 C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\obj\Debug\net11.0\swae.build.ex.cache
-C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\obj\Debug\net11.0\staticwebassets.upToDateCheck.txt
 C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\obj\Debug\net11.0\AIPracti.9794911E.Up2Date
 C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\obj\Debug\net11.0\AIPractise_exercise.dll
 C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\obj\Debug\net11.0\refint\AIPractise_exercise.dll
@@ -194,3 +192,15 @@ C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\obj\Debug\net11.
 C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\bin\Debug\net11.0\Swashbuckle.AspNetCore.Swagger.dll
 C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\bin\Debug\net11.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\bin\Debug\net11.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\obj\Debug\net11.0\AIPractise_exercise.sourcelink.json
+C:\Users\vivek\AppData\Local\Temp\claude\s\088454953667\scratchpad\out\appsettings.Development.json
+C:\Users\vivek\AppData\Local\Temp\claude\s\088454953667\scratchpad\out\appsettings.json
+C:\Users\vivek\AppData\Local\Temp\claude\s\088454953667\scratchpad\out\AIPractise_exercise.staticwebassets.runtime.json
+C:\Users\vivek\AppData\Local\Temp\claude\s\088454953667\scratchpad\out\AIPractise_exercise.staticwebassets.endpoints.json
+C:\Users\vivek\AppData\Local\Temp\claude\s\088454953667\scratchpad\out\AIPractise_exercise.exe
+C:\Users\vivek\AppData\Local\Temp\claude\s\088454953667\scratchpad\out\AIPractise_exercise.deps.json
+C:\Users\vivek\AppData\Local\Temp\claude\s\088454953667\scratchpad\out\AIPractise_exercise.runtimeconfig.json
+C:\Users\vivek\AppData\Local\Temp\claude\s\088454953667\scratchpad\out\AIPractise_exercise.runtimeconfig.dev.json
+C:\Users\vivek\AppData\Local\Temp\claude\s\088454953667\scratchpad\out\AIPractise_exercise.dll
+C:\Users\vivek\AppData\Local\Temp\claude\s\088454953667\scratchpad\out\AIPractise_exercise.pdb
+C:\Users\vivek\source\repos\Practise_exercise\Practise_exercise\obj\Debug\net11.0\staticwebassets.upToDateCheck.txt

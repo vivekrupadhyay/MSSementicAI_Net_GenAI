@@ -12,7 +12,7 @@ namespace AIPractise_exercise.Plugins
             _repository = repository;
         }
         [KernelFunction("GetEmployeeById")]
-        [Description("Find employee details using employee name")]
+        [Description("Find employee details using employee id")]
         public async Task<string> GetEmployeeById([Description("Employee id")] int id)
         {
             var employee = await _repository.GetEmployeeById(id);
@@ -58,5 +58,38 @@ namespace AIPractise_exercise.Plugins
 
             return string.Join("\n", employees.Select(e => $"{e.Name}, {e.Designation}, {e.Department}"));
         }
+
+        [KernelFunction("GetHighestPaidEmployees")]
+        [Description("Get the employees with the highest salary, sorted from highest to lowest. Use count = 1 for the single highest-paid employee.")]
+        public async Task<string> GetHighestPaidEmployees([Description("How many employees to return")] int count = 1)
+        {
+            var employees = await _repository.GetTopEarners(Math.Clamp(count, 1, 50));
+            return Format(employees);
+        }
+
+        [KernelFunction("GetLowestPaidEmployees")]
+        [Description("Get the employees with the lowest salary, sorted from lowest to highest. Use count = 1 for the single lowest-paid employee.")]
+        public async Task<string> GetLowestPaidEmployees([Description("How many employees to return")] int count = 1)
+        {
+            var employees = await _repository.GetLowestEarners(Math.Clamp(count, 1, 50));
+            return Format(employees);
+        }
+
+        [KernelFunction("GetAllEmployees")]
+        [Description("Get every employee with name, designation, department and salary. Use for counts, averages, totals or comparisons.")]
+        public async Task<string> GetAllEmployees(
+            [Description("Optional department name to filter by. Leave empty for all employees.")] string department = "")
+        {
+            var employees = string.IsNullOrWhiteSpace(department)
+                ? await _repository.GetAllEmployees()
+                : await _repository.GetEmployeesByDepartment(department);
+            return Format(employees);
+        }
+
+        private static string Format(List<AIPractise_exercise.Models.Employee> employees) =>
+            employees.Count == 0
+                ? "No employees found."
+                : string.Join("\n", employees.Select(e =>
+                    $"{e.Name}, {e.Designation}, {e.Department}, Salary: {e.Salary}"));
     }
 }

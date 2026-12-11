@@ -10,5 +10,11 @@ namespace AIPractise_exercise.Repositories
 
         Task<List<Employee>> GetEmployeesByDepartment(
             string department);
+
+        Task<List<Employee>> GetTopEarners(int count);
+
+        Task<List<Employee>> GetLowestEarners(int count);
+
+        Task<List<Employee>> GetAllEmployees();
     }
 }

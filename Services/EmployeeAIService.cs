@@ -1,6 +1,4 @@
 ﻿using Microsoft.SemanticKernel;
-using Microsoft.SemanticKernel.ChatCompletion;
-using Microsoft.SemanticKernel.Connectors.Google;
 
 namespace AIPractise_exercise.Services
 {
@@ -13,7 +11,6 @@ namespace AIPractise_exercise.Services
         }
         public async Task<string> AskEmployeeQuestion(string question)
         {
-            var chat = kernel.GetRequiredService<IChatCompletionService>();
             var prompt = $"""
                     You are an Employee Database AI Assistant.
 
@@ -31,11 +28,21 @@ namespace AIPractise_exercise.Services
                     User Question:
                     {question}
                 """;
-            var executionSetting = new GeminiPromptExecutionSettings
+            var executionSetting = new PromptExecutionSettings
             {
                 FunctionChoiceBehavior = FunctionChoiceBehavior.Auto()
             };
-            var result = await kernel.InvokePromptAsync(prompt, new KernelArguments(executionSetting));
+            FunctionResult result;
+            try
+            {
+                result = await kernel.InvokePromptAsync(prompt, new KernelArguments(executionSetting));
+            }
+            catch (HttpOperationException ex)
+            {
+                // Surface Gemini's real error body instead of a bare "400 Bad Request"
+                throw new InvalidOperationException(
+                    $"Gemini returned {ex.StatusCode}: {ex.ResponseContent}", ex);
+            }
             //var result = await kernel.InvokePromptAsync("Hello");
             return result.ToString();
         }

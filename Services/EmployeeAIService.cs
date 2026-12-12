@@ -24,6 +24,11 @@ namespace AIPractise_exercise.Services
                     4. Do not generate SQL queries.
                     5. Do not modify employee records.
                     6. Return clear and concise answers.
+                    7. Answer only what the user asks.
+                    8. Do not reveal salary unless specifically asked.
+                    9. Do not reveal email unless specifically asked.
+                    10. Keep answers concise.
+                    11. Do not provide additional employee information.
                     
                     User Question:
                     {question}
